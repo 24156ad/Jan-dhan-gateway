@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan-Dhan Gateway | Fraud-Proof Benefit Distribution</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="gradient-bg"></div>
+        <div class="pattern-overlay"></div>
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-shield-alt logo-icon"></i>
+                    <div class="logo-text">
+                        <h2>Jan-Dhan</h2>
+                        <p>Gateway</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transactions</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Citizens</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-info">
+                    <div class="info-item">
+                        <i class="fas fa-database"></i>
+                        <span>v2.0.1</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Encrypted</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="status-badge" id="statusBadge">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span id="statusText">System Active</span>
+                </div>
+
+                <div class="top-bar-actions">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="admin-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=667eea&color=fff" alt="Admin">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Fraud-Proof Benefit Distribution</h1>
+                        <p>Secure, Transparent, and Efficient welfare delivery system</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="refreshDashboard()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-outline" onclick="exportLedger()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon budget">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Budget Remaining</span>
+                            <span class="stat-value" id="budgetRemaining">₹0</span>
+                            <span class="stat-trend" id="budgetTrend"></span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon transactions">
+                            <i class="fas fa-arrows-spin"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Transactions</span>
+                            <span class="stat-value" id="transactionCount">0</span>
+                            <span class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i> +12%
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon citizens">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Active Citizens</span>
+                            <span class="stat-value" id="activeCitizens">0</span>
+                            <span class="stat-trend" id="citizenTrend"></span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon security">
+                            <i class="fas fa-shield"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Aadhaar Linked</span>
+                            <span class="stat-value" id="aadhaarLinked">0%</span>
+                            <span class="stat-trend positive">
+                                <i class="fas fa-check-circle"></i> Secure
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Transaction + Control Panel -->
+                <div class="main-grid">
+                    <!-- Transaction Panel -->
+                    <div class="panel transaction-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-pen-to-square"></i> Process Transaction</h3>
+                            <span class="panel-badge">Gate 1/3</span>
+                        </div>
+                        
+                        <div class="panel-body">
+                            <div class="input-group">
+                                <label>
+                                    <i class="fas fa-id-card"></i>
+                                    Citizen ID (12 digits)
+                                </label>
+                                <input type="text" id="citizenId" placeholder="Enter 12-digit Aadhaar-linked ID" maxlength="12">
+                            </div>
+
+                            <div class="input-group">
+                                <label>
+                                    <i class="fas fa-tag"></i>
+                                    Select Scheme
+                                </label>
+                                <div class="scheme-grid" id="schemeGrid">
+                                    <!-- Schemes will be loaded dynamically from registry -->
+                                    <div class="loading-schemes">Loading available schemes...</div>
+                                </div>
+                            </div>
+
+                            <button class="process-btn" onclick="processTransaction()" id="processBtn">
+                                <i class="fas fa-shield"></i>
+                                <span>Verify & Process Transaction</span>
+                            </button>
+
+                            <!-- Transaction Alert -->
+                            <div class="alert" id="transactionAlert"></div>
+                        </div>
+
+                        <!-- Verification Steps -->
+                        <div class="verification-steps">
+                            <div class="step" id="step1">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Eligibility Gate</span>
+                            </div>
+                            <div class="step" id="step2">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>Budget Gate</span>
+                            </div>
+                            <div class="step" id="step3">
+                                <i class="fas fa-clock"></i>
+                                <span>Frequency Gate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Control Panel -->
+                    <div class="panel control-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-sliders"></i> System Controls</h3>
+                            <span class="panel-badge kill-switch">Kill Switch</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="system-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Ledger Integrity</span>
+                                    <span class="metric-value" id="ledgerIntegrity">
+                                        <i class="fas fa-check-circle"></i> Verified
+                                    </span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Budget Status</span>
+                                    <span class="metric-value" id="budgetStatus">
+                                        <i class="fas fa-check-circle"></i> Sufficient
+                                    </span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Hash Chain</span>
+                                    <span class="metric-value" id="hashChain">
+                                        <i class="fas fa-link"></i> Intact
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="control-buttons">
+                                <button class="control-btn emergency" onclick="emergencyPause()">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Emergency Pause</span>
+                                </button>
+                                <button class="control-btn resume" onclick="resumeSystem()">
+                                    <i class="fas fa-play"></i>
+                                    <span>Resume System</span>
+                                </button>
+                            </div>
+
+                            <button class="control-btn check-status" onclick="openCitizenModal()">
+                                <i class="fas fa-search"></i>
+                                <span>Check Citizen Status</span>
+                            </button>
+
+                            <!-- Quick Stats -->
+                            <div class="quick-stats">
+                                <div class="quick-stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>
+                                        <span class="stat-value" id="utilizationRate">0%</span>
+                                        <span class="stat-label">Utilization</span>
+                                    </div>
+                                </div>
+                                <div class="quick-stat">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <span class="stat-value" id="uptime">99.9%</span>
+                                        <span class="stat-label">Uptime</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Scheme Distribution</h4>
+                            <div class="chart-legend" id="schemeLegend"></div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="schemeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Budget Utilization</h4>
+                            <span class="chart-value" id="budgetPercent">0%</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="budgetProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="budget-details">
+                            <span>Spent: <span id="spentAmount">₹0</span></span>
+                            <span>Remaining: <span id="remainingAmount">₹0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Immutable Ledger Section -->
+                <div class="ledger-section">
+                    <div class="ledger-header">
+                        <h3><i class="fas fa-link"></i> Immutable Hash-Linked Ledger</h3>
+                        <div class="ledger-actions">
+                            <button class="btn-icon" onclick="refreshLedger()" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn-icon" onclick="exportLedger()" title="Export">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ledger-table-container">
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Citizen Hash</th>
+                                    <th>Scheme</th>
+                                    <th>Amount (₹)</th>
+                                    <th>Previous Hash</th>
+                                    <th>Current Hash</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledgerBody">
+                                <tr>
+                                    <td colspan="6" class="loading">Loading ledger data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Citizen Status Modal -->
+    <div class="modal" id="citizenModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-check"></i> Citizen Status Check</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Enter 12-digit Citizen ID</label>
+                    <input type="text" id="modalCitizenId" placeholder="e.g., 123456789012" maxlength="12">
+                </div>
+                <button class="process-btn" onclick="checkCitizenStatus()">
+                    <i class="fas fa-search"></i> Verify Status
+                </button>
+                <div id="citizenStatusResult" class="status-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing secure transaction...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
